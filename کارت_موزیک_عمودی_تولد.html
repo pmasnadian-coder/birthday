@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>این چند ثانیه تقدیم به تو</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Vazirmatn & Amiri for elegant Persian typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Fonts */
+        .font-calligraphy {
+            font-family: 'Amiri', serif;
+        }
+        .font-ui {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        /* Deep Burgundy / Crimson Textured Paper Background */
+        body {
+            background-color: #140102;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .reels-container {
+            background: radial-gradient(circle at 50% 30%, #5c060c 0%, #380306 45%, #1c0102 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Paper Grain Overlay using SVG noise */
+        .paper-texture {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.14;
+            z-index: 2;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Floating Golden Dust Particles */
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(245,215,142,0.9) 0%, rgba(212,175,55,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 3;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) translateX(0) scale(0.5);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(25px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Soft Torn-Paper / Glowing Vignette Frame for the Photo */
+        .photo-frame {
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 35px rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 40px rgba(28, 1, 2, 0.85);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Golden Text Gradient & Glow */
+        .gold-text {
+            background: linear-gradient(135deg, #f9e6b3 0%, #d4af37 50%, #f3d27a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+        }
+
+        /* Waveform Animation */
+        .wave-bar {
+            width: 3px;
+            background: linear-gradient(to top, #b58d22, #f9e6b3);
+            border-radius: 9999px;
+            height: 6px;
+            transition: height 0.2s ease;
+        }
+
+        .is-playing .wave-bar {
+            animation: wavePulse 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes wavePulse {
+            0% { height: 6px; opacity: 0.5; }
+            100% { height: 28px; opacity: 1; }
+        }
+
+        /* Intro Pulse Heart */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+        .pulse-heart {
+            animation: softPulse 2s ease-in-out infinite;
+        }
+
+        /* Golden Button Gradient */
+        .gold-btn {
+            background: linear-gradient(145deg, #f3d98e, #c59b27);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+        }
+        .gold-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Custom Range Slider for Audio Scrubbing */
+        input[type="range"].gold-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            background: rgba(249, 230, 179, 0.2);
+            border-radius: 9999px;
+            outline: none;
+            cursor: pointer;
+            direction: ltr; /* Audio progress left-to-right */
+        }
+
+        input[type="range"].gold-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #f9e6b3;
+            box-shadow: 0 0 10px rgba(249, 230, 179, 0.8);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+        }
+
+        /* Fade out transition for intro overlay */
+        .overlay-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-ui flex items-center justify-center min-h-screen w-full">
+
+    <!-- Audio Element (Replace music.mp3 with your own file in the same folder) -->
+    <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+
+    <!-- Main 9:16 Vertical Reels Container -->
+    <main id="app-container" class="reels-container w-full h-screen sm:h-[92vh] sm:max-w-[420px] sm:rounded-[32px] sm:border sm:border-[#d4af37]/30 sm:shadow-2xl flex flex-col justify-between items-center p-6 sm:p-7 relative">
+        
+        <!-- Paper Grain Texture -->
+        <div class="paper-texture"></div>
+
+        <!-- Floating Particles Container -->
+        <div id="particles-container" class="absolute inset-0 pointer-events-none overflow-hidden z-[3]"></div>
+
+        <!-- Seamless Intro Overlay (Bypasses Mobile Autoplay Restrictions) -->
+        <div id="intro-overlay" class="absolute inset-0 z-50 bg-[#1a0103]/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center cursor-pointer transition-all duration-700 ease-out">
+            <div class="pulse-heart w-20 h-20 rounded-full border border-[#d4af37]/50 flex items-center justify-center bg-[#450408]/60 shadow-[0_0_40px_rgba(212,175,55,0.25)] mb-6">
+                <!-- Heart Icon -->
+                <svg class="w-9 h-9 text-[#f3d27a]" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <h2 class="font-calligraphy text-2xl sm:text-3xl gold-text font-bold mb-2">این چند ثانیه تقدیم به تو</h2>
+            <p class="text-[#f3e5c8]/80 text-sm tracking-wide mt-2 animate-pulse">لمس کنید تا آغاز شود</p>
+        </div>
+
+        <!-- Top Spacing / Subtle Decorative Line -->
+        <div class="w-12 h-1 rounded-full bg-[#d4af37]/30 z-10 mt-1"></div>
+
+        <!-- Focal Vertical Photo Container -->
+        <div class="w-full flex-1 flex flex-col items-center justify-center z-10 my-4 min-h-0">
+            <div class="photo-frame w-full max-w-[320px] h-full max-h-[58vh] rounded-2xl overflow-hidden bg-[#260204] flex items-center justify-center relative">
+                <img 
+                    id="main-photo" 
+                    src="photo.jpg" 
+                    alt="این چند ثانیه تقدیم به تو"
+                    class="w-full h-full object-cover object-center transition-transform duration-1000 ease-out"
+                    onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');"
+                >
+                <!-- Graceful Styled Placeholder if photo.jpg is not found yet -->
+                <div id="photo-fallback" class="hidden flex-col items-center justify-center text-center p-6 w-full h-full border border-dashed border-[#d4af37]/30 rounded-2xl">
+                    <svg class="w-12 h-12 text-[#d4af37]/60 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                    </svg>
+                    <p class="text-[#f3e5c8]/80 text-sm font-medium">محل قرارگیری عکس</p>
+                    <p class="text-[#d4af37]/60 text-xs mt-1 dir-ltr">photo.jpg</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Text & Audio Player Section -->
+        <div class="w-full z-10 flex flex-col items-center text-center pb-2">
+            
+            <!-- Elegant Persian Title -->
+            <h1 class="font-calligraphy text-3xl sm:text-4xl gold-text font-bold leading-relaxed mb-5 px-2">
+                این چند ثانیه تقدیم به تو
+            </h1>
+
+            <!-- Golden Sleek Audio Player -->
+            <div id="player-card" class="w-full max-w-[330px] bg-[#2a0205]/60 backdrop-blur-sm border border-[#d4af37]/25 rounded-2xl p-4 shadow-xl">
+                
+                <!-- Animated Waveform Visualizer -->
+                <div id="waveform" class="flex items-center justify-center gap-1.5 h-8 mb-3">
+                    <div class="wave-bar" style="animation-delay: 0.1s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.4s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.2s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.6s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.3s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.5s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.15s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.45s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.25s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.55s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.35s"></div>
+                    <div class="wave-bar" style="animation-delay: 0.1s"></div>
+                </div>
+
+                <!-- Scrubbing Progress Bar & Times -->
+                <div class="w-full mb-3">
+                    <input type="range" id="progress-bar" class="gold-slider" value="0" min="0" max="100" step="0.1">
+                    <div class="flex justify-between text-[11px] text-[#f3e5c8]/70 mt-1.5 font-mono" dir="ltr">
+                        <span id="current-time">0:00</span>
+                        <span id="duration-time">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Play / Pause Circular Golden Button -->
+                <div class="flex items-center justify-center">
+                    <button id="play-pause-btn" aria-label="پخش یا توقف" class="gold-btn w-12 h-12 rounded-full flex items-center justify-center text-[#2c0205] transition-transform cursor-pointer">
+                        <!-- Play Icon -->
+                        <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <!-- Pause Icon (hidden by default) -->
+                        <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Error toast message box (replaces alert) -->
+            <div id="audio-toast" class="hidden mt-3 text-[11px] text-[#f9e6b3]/80 bg-[#450408]/90 border border-[#d4af37]/30 px-3 py-1 rounded-full">
+                فایل موزیک (music.mp3) در کنار صفحه قرار نگرفته است.
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('bg-music');
+            const introOverlay = document.getElementById('intro-overlay');
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const iconPlay = document.getElementById('icon-play');
+            const iconPause = document.getElementById('icon-pause');
+            const waveform = document.getElementById('waveform');
+            const progressBar = document.getElementById('progress-bar');
+            const currentTimeEl = document.getElementById('current-time');
+            const durationTimeEl = document.getElementById('duration-time');
+            const audioToast = document.getElementById('audio-toast');
+            const particlesContainer = document.getElementById('particles-container');
+
+            let isPlaying = false;
+
+            // Format seconds to m:ss
+            function formatTime(seconds) {
+                if (isNaN(seconds) || seconds === Infinity) return '0:00';
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+
+            // Update UI Play/Pause state
+            function setPlayingState(playing) {
+                isPlaying = playing;
+                if (playing) {
+                    iconPlay.classList.add('hidden');
+                    iconPause.classList.remove('hidden');
+                    waveform.classList.add('is-playing');
+                } else {
+                    iconPlay.classList.remove('hidden');
+                    iconPause.classList.add('hidden');
+                    waveform.classList.remove('is-playing');
+                }
+            }
+
+            // Safe Audio Play Function
+            function playAudio() {
+                audioToast.classList.add('hidden');
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => {
+                            setPlayingState(true);
+                        })
+                        .catch((err) => {
+                            console.warn('Playback failed or missing file:', err);
+                            setPlayingState(false);
+                            // Show gentle inline notice if source file is missing
+                            if (audio.error || audio.readyState === 0) {
+                                audioToast.classList.remove('hidden');
+                            }
+                        });
+                }
+            }
+
+            // Intro Overlay Tap -> Fade out & start music immediately
+            introOverlay.addEventListener('click', () => {
+                introOverlay.classList.add('overlay-hidden');
+                playAudio();
+            });
+
+            // Play / Pause Button Click
+            playPauseBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    audio.pause();
+                    setPlayingState(false);
+                } else {
+                    playAudio();
+                }
+            });
+
+            // Update duration when metadata loads
+            audio.addEventListener('loadedmetadata', () => {
+                durationTimeEl.textContent = formatTime(audio.duration);
+            });
+
+            // Update progress bar and time display during playback
+            audio.addEventListener('timeupdate', () => {
+                if (audio.duration) {
+                    const percent = (audio.currentTime / audio.duration) * 100;
+                    progressBar.value = percent;
+                    currentTimeEl.textContent = formatTime(audio.currentTime);
+                    durationTimeEl.textContent = formatTime(audio.duration);
+                }
+            });
+
+            // Scrubbing via progress slider
+            progressBar.addEventListener('input', () => {
+                if (audio.duration) {
+                    const seekTime = (progressBar.value / 100) * audio.duration;
+                    audio.currentTime = seekTime;
+                }
+            });
+
+            // Generate subtle floating golden dust particles
+            function createParticles() {
+                const count = 24;
+                for (let i = 0; i < count; i++) {
+                    const p = document.createElement('div');
+                    p.classList.add('particle');
+                    const size = Math.random() * 4 + 2; // 2px to 6px
+                    p.style.width = `${size}px`;
+                    p.style.height = `${size}px`;
+                    p.style.left = `${Math.random() * 100}%`;
+                    const duration = Math.random() * 10 + 10; // 10s to 20s
+                    p.style.animationDuration = `${duration}s`;
+                    p.style.animationDelay = `${Math.random() * -20}s`;
+                    particlesContainer.appendChild(p);
+                }
+            }
+
+            createParticles();
+        });
+    </script>
+</body>
+</html>
